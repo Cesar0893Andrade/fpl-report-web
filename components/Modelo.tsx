@@ -55,7 +55,7 @@ function Scatter({ m, model }: { m: ModeloData; model: string }) {
           {
             type: "scatter", symbolSize: 13,
             itemStyle: { color: MCOLOR[model], opacity: 0.85, borderColor: "rgba(0,0,0,.35)" },
-            data: m.scatter.map((p) => [p.pred[model] ?? 0, p.real]),
+            data: m.scatter.filter((p) => p.pred[model] != null).map((p) => [p.pred[model], p.real]),
           },
         ],
         animationDuration: 800,
